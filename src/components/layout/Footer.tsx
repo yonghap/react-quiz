@@ -1,10 +1,3 @@
-"use client";
+﻿"use client";
 import React from "react";
-
-export default function Footer() {
-  return (
-    <div className="w-full mt-8 py-3 text-slate-300 text-center text-xs">
-      gameb
-    </div>
-  );
-}
+export default function Footer() { return <footer className="site-footer">ggYu · 오늘의 퀴즈 챌린지</footer>; }

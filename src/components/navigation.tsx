@@ -1,25 +1,53 @@
-"use client";
-import React from "react";
+﻿"use client";
+import React, { useState } from "react";
 import Link from "next/link";
-import Logo from "@/assets/images/logo.gif";
+import Logo from "@/assets/images/logo.png";
+import { QUIZ_LIST } from "@/constants/menu";
 
 export default function Header() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <header id="header" className="relative z-50">
-      <div className="text-center">
-        <h1 className="pt-8 font-bold text-center text-5xl sm:pt-12">
-          <Link href="/">
-            <img
-              src={Logo.src}
-              className="inline-block max-w-24 sm:max-w-34"
-              alt="ggYu"
-            />
-          </Link>
-        </h1>
-        <p className="mt-6 text-gray-500">
-          안녕하세요! 즐거운 퀴즈 세상 ggYu입니다.
-        </p>
+    <header className="site-header">
+      <div className="header-row">
+        <Link href="/" className="brand" aria-label="ggYu 홈">
+          <img src={Logo.src} alt="ggYu" />
+        </Link>
+        <div className="brand-copy">
+          <span className="brand-kicker">PLAY · LEARN · REPEAT</span>
+          <span>오늘의 퀴즈 챌린지</span>
+        </div>
+        <button
+          className={`menu-toggle ${isOpen ? "is-open" : ""}`}
+          type="button"
+          aria-label={isOpen ? "퀴즈 메뉴 닫기" : "퀴즈 메뉴 열기"}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
+      {isOpen && (
+        <nav className="quiz-menu" aria-label="퀴즈 메뉴">
+          <div className="menu-heading">
+            <span>CHOOSE YOUR QUIZ</span>
+            <strong>어떤 챌린지에 도전할까요?</strong>
+          </div>
+          {QUIZ_LIST.map((item, index) => (
+            <Link
+              key={item.name}
+              href={{ pathname: "/quiz", query: { name: item.name } }}
+              className="menu-link"
+              onClick={() => setIsOpen(false)}
+            >
+              <span className="menu-number">0{index + 1}</span>
+              <span>{item.title}</span>
+              <span className="menu-arrow">↗</span>
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
