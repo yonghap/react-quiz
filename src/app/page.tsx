@@ -12,7 +12,7 @@ const SUBTITLES: Record<string, string> = {
 };
 export default function Home() {
   return (
-    <div>
+    <div className="wrap">
       <Header />
       <main className="home-content">
         <section className="home-hero">
